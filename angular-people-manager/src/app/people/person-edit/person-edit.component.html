@@ -1,0 +1,46 @@
+<section class="card">
+  <h2>Edit Person</h2>
+  <p class="helper">Update basic details then click Save.</p>
+
+  <div *ngIf="loading" class="loader">Loading person...</div>
+  <div *ngIf="error" class="alert">{{ error }}</div>
+  <div *ngIf="success" class="alert" style="background:#ecfdf5; border-color:#a7f3d0; color:#065f46;">
+    {{ success }}
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" *ngIf="!loading && !error" class="row">
+    <div>
+      <label>First Name</label>
+      <input class="input" type="text" formControlName="first_name" placeholder="First name" />
+      <div class="helper" *ngIf="form.controls.first_name.touched && form.controls.first_name.invalid">
+        First name is required (min 2 characters)
+      </div>
+    </div>
+    <div>
+      <label>Last Name</label>
+      <input class="input" type="text" formControlName="last_name" placeholder="Last name" />
+      <div class="helper" *ngIf="form.controls.last_name.touched && form.controls.last_name.invalid">
+        Last name is required (min 2 characters)
+      </div>
+    </div>
+    <div style="grid-column: 1 / -1;">
+      <label>Email</label>
+      <input class="input" type="email" formControlName="email" placeholder="name@example.com" />
+      <div class="helper" *ngIf="form.controls.email.touched && form.controls.email.invalid">
+        A valid email is required
+      </div>
+    </div>
+    <div style="grid-column: 1 / -1;">
+      <label>Avatar URL</label>
+      <input class="input" type="url" formControlName="avatar" placeholder="https://..." />
+      <div class="helper">Optional: used for display only</div>
+    </div>
+
+    <div class="actions" style="grid-column: 1 / -1; margin-top: 8px;">
+      <button class="btn btn-secondary" type="button" (click)="cancel()">Cancel</button>
+      <button class="btn btn-primary" type="submit" [disabled]="saving">
+        {{ saving ? 'Saving...' : 'Save' }}
+      </button>
+    </div>
+  </form>
+</section>

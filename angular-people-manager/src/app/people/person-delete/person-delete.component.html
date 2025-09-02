@@ -1,0 +1,16 @@
+<section class="card">
+  <h2>Delete Person</h2>
+  <p class="helper">Are you sure you want to delete user with ID {{ id }}?</p>
+
+  <div *ngIf="error" class="alert">{{ error }}</div>
+  <div *ngIf="done" class="alert" style="background:#f0fdf4; border-color:#bbf7d0; color:#14532d;">
+    Deleted successfully
+  </div>
+
+  <div class="actions" *ngIf="!done">
+    <button class="btn btn-secondary" (click)="cancel()">Cancel</button>
+    <button class="btn btn-danger" (click)="confirm()" [disabled]="busy">
+      {{ busy ? 'Deleting...' : 'Delete' }}
+    </button>
+  </div>
+</section>

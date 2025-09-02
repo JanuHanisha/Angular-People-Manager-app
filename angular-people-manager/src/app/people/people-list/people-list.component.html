@@ -1,0 +1,45 @@
+<section class="card">
+  <h2>All People</h2>
+  <p class="helper">Data provided by reqres.in public API.</p>
+
+  <div *ngIf="loading" class="loader">Loading people...</div>
+  <div *ngIf="error" class="alert">{{ error }}</div>
+
+  <table class="table" *ngIf="!loading && !error">
+    <thead>
+      <tr>
+        <th>Avatar</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th style="width: 220px;">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of people">
+        <td><img [src]="p.avatar" [alt]="p.first_name + ' ' + p.last_name" class="avatar" /></td>
+        <td>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <strong>{{ p.first_name }} {{ p.last_name }}</strong>
+            <span class="badge">#{{ p.id }}</span>
+          </div>
+        </td>
+        <td>{{ p.email }}</td>
+        <td>
+          <div class="actions">
+            <button class="btn btn-secondary" (click)="edit(p)">Edit</button>
+            <button class="btn btn-danger" (click)="confirmDelete(p)">Delete</button>
+          </div>
+        </td>
+      </tr>
+      <tr *ngIf="people.length === 0">
+        <td colspan="4" class="helper">No people found.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="actions" style="margin-top: 12px;" *ngIf="!loading && !error">
+    <button class="btn btn-secondary" [disabled]="page<=1" (click)="prev()">Previous</button>
+    <div class="helper">Page {{ page }} of {{ totalPages }} ({{ perPage }} per page, total {{ total }})</div>
+    <button class="btn btn-secondary" [disabled]="page>=totalPages" (click)="next()">Next</button>
+  </div>
+</section>
